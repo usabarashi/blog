@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 672 344" role="img" width="672" height="344">
+  <title>Browser and MCP entry paths into the NixOS host components</title>
+  <style>
+    .bg { fill: #ffffff; }
+    .box { fill: #e6e6e6; stroke: #333333; stroke-width: 1.5; }
+    .group { fill: none; stroke: #333333; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .edge { stroke: #333333; stroke-width: 1.5; fill: none; }
+    .label { font-family: system-ui, -apple-system, "Hiragino Sans", sans-serif; font-size: 14px; fill: #222222; text-anchor: middle; }
+    .group-title { font-family: system-ui, -apple-system, "Hiragino Sans", sans-serif; font-size: 12px; font-weight: 600; fill: #444444; text-anchor: start; }
+    .sub { font-family: system-ui, -apple-system, "Hiragino Sans", sans-serif; font-size: 12px; fill: #444444; text-anchor: middle; }
+    .edge-label { font-family: system-ui, -apple-system, "Hiragino Sans", sans-serif; font-size: 12px; fill: #444444; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#333333" />
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="672" height="344" fill="#ffffff" />
+
+  <rect class="box" x="28" y="16" width="160" height="56" rx="5" />
+  <text class="label" x="108" y="40">Browser</text>
+  <text class="sub" x="108" y="58">LAN / tailnet</text>
+
+  <rect class="box" x="252" y="16" width="152" height="56" rx="5" />
+  <text class="label" x="328" y="40">MCP client</text>
+  <text class="sub" x="328" y="58">internet</text>
+
+  <rect class="box" x="468" y="16" width="176" height="56" rx="5" />
+  <text class="label" x="556" y="40">Cloudflare + Okta</text>
+  <text class="sub" x="556" y="58">Access + Tunnel</text>
+
+  <rect class="group" x="16" y="104" width="640" height="224" rx="8" />
+  <text class="group-title" x="30" y="124">NixOS host</text>
+
+  <rect class="box" x="228" y="138" width="216" height="56" rx="5" />
+  <text class="label" x="336" y="162">Pi Roam</text>
+  <text class="sub" x="336" y="180">UI + plugins</text>
+
+  <rect class="box" x="36" y="246" width="164" height="60" rx="5" />
+  <text class="label" x="118" y="272">AgentRuntime</text>
+  <text class="sub" x="118" y="290">container manager</text>
+
+  <rect class="box" x="254" y="246" width="164" height="60" rx="5" />
+  <text class="label" x="336" y="272">Slot container</text>
+  <text class="sub" x="336" y="290">isolated agent</text>
+
+  <rect class="box" x="472" y="246" width="164" height="60" rx="5" />
+  <text class="label" x="554" y="272">credential-gateway</text>
+  <text class="sub" x="554" y="290">Secretless proxy</text>
+
+  <line class="edge" x1="404" y1="44" x2="468" y2="44" marker-end="url(#arrow)" />
+  <text class="edge-label" x="436" y="36">HTTPS</text>
+
+  <polyline class="edge" points="108,72 108,166 228,166" marker-end="url(#arrow)" />
+  <text class="edge-label" x="168" y="146">HTTPS</text>
+  <text class="edge-label" x="168" y="160">oauth2-proxy</text>
+
+  <polyline class="edge" points="556,72 556,166 444,166" marker-end="url(#arrow)" />
+  <text class="edge-label" x="500" y="158">MCP</text>
+
+  <polyline class="edge" points="280,194 280,220 118,220 118,246" marker-end="url(#arrow)" />
+  <text class="edge-label" x="199" y="214">sessions</text>
+
+  <polyline class="edge" points="392,194 392,220 554,220 554,246" marker-end="url(#arrow)" />
+  <text class="edge-label" x="473" y="214">API</text>
+
+  <line class="edge" x1="200" y1="276" x2="254" y2="276" marker-end="url(#arrow)" />
+  <text class="edge-label" x="227" y="268">spawn</text>
+
+  <line class="edge" x1="418" y1="276" x2="472" y2="276" marker-end="url(#arrow)" />
+  <text class="edge-label" x="445" y="268">egress</text>
+</svg>
